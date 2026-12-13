@@ -5,6 +5,7 @@
  */
 export const ROOMS = [
   { value: 'meeting_room_1',  label: 'Meeting Room 1' },
+  { value: 'meeting_room_2',  label: 'Meeting Room 2' },
   { value: 'conference_room', label: 'Conference Room' }
 ]
 

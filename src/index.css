@@ -906,7 +906,7 @@ tbody tr:hover .row-actions .btn { opacity: 1; }
 .room-block.is-over { opacity: .3; }
 .room-now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: .55; }
 .room-hours { display: flex; justify-content: space-between; margin-top: 6px; font-size: .68rem; color: var(--ink-3); font-weight: 560; }
-.room-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.room-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
 .room-pick button {
   appearance: none; font: inherit; font-size: .88rem; font-weight: 570; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

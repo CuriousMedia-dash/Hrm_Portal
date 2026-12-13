@@ -19,7 +19,7 @@ create extension if not exists btree_gist;
 
 create table if not exists public.room_bookings (
   id              uuid primary key default gen_random_uuid(),
-  room            text not null check (room in ('meeting_room_1','conference_room')),
+  room            text not null check (room in ('meeting_room_1','meeting_room_2','conference_room')),
   booking_date    date not null,
   start_time      time not null,
   end_time        time not null,

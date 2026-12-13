@@ -75,7 +75,7 @@ export default function MeetingRooms() {
   function startBooking(room) {
     setEditing({
       room: room || ROOMS[0].value,
-      booking_date: date < todayISO() ? todayISO() : date,
+      booking_date: firstBookableDate(date),
       team: employee?.department || ''
     })
   }
@@ -97,7 +97,7 @@ export default function MeetingRooms() {
           <h1>Meeting rooms</h1>
           <p className="sub">
             {canBook
-              ? 'Book Meeting Room 1 or the Conference Room, 10 AM – 6 PM. Everyone sees this board live.'
+              ? 'Book Meeting Room 1, Meeting Room 2 or the Conference Room, 10 AM – 6 PM. Everyone sees this board live.'
               : 'See which room is free. Team leads and HR can book.'}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function MeetingRooms() {
         </div>
       </div>
 
-      <div className="grid grid-2" style={{ marginBottom: 16 }}>
+      <div className="grid grid-3" style={{ marginBottom: 16 }}>
         {ROOMS.map((room) => {
           const list = byRoom[room.value] || []
           const status = roomStatus(list, isToday, now)
@@ -191,7 +191,7 @@ export default function MeetingRooms() {
           {loading ? <SkeletonRows rows={4} avatar={false} />
             : rows.length === 0 ? (
               <EmptyState icon="calendar" title="No bookings for this day"
-                hint={canBook ? 'Both rooms are free. Book one with the button above.' : 'Both rooms are free.'} />
+                hint={canBook ? 'All rooms are free. Book one with the button above.' : 'All rooms are free.'} />
             ) : (
               <div className="table-wrap">
                 <table>
@@ -264,6 +264,16 @@ export default function MeetingRooms() {
       )}
     </>
   )
+}
+
+/** The viewed day, unless it is past or today's last slot has gone — then tomorrow. */
+function firstBookableDate(viewed) {
+  const today = todayISO()
+  if (viewed > today) return viewed
+  if (nowMinutes() < toMinutes(CLOSE_AT) - 30) return today
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  return todayISO(tomorrow)
 }
 
 function BookingForm({ value, employeeName, onClose, onSaved }) {
@@ -395,6 +405,9 @@ function BookingForm({ value, employeeName, onClose, onSaved }) {
               <option value="">Select</option>
               {startOptions.map((s) => <option key={s} value={s}>{clock(s)}</option>)}
             </select>
+            {startOptions.length === 0 && (
+              <span className="hint">No slots left today (rooms close at {clock(CLOSE_AT)}). Pick a later date.</span>
+            )}
           </div>
           <div className="field">
             <label htmlFor="rb_end">End time</label>

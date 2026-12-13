@@ -328,7 +328,7 @@ their balances on the new basis automatically.
 
 ## Meeting rooms
 
-Sidebar → Company → **Meeting rooms**. Two rooms: **Meeting Room 1** and the **Conference Room**.
+Sidebar → Company → **Meeting rooms**. Three rooms: **Meeting Room 1**, **Meeting Room 2** and the **Conference Room**. (Already ran the first script before Room 2 was added? Run `supabase/add_meeting_room_2.sql` once.)
 
 - Run `supabase/add_meeting_rooms.sql` once in the SQL Editor (already folded into `schema.sql`).
 - Everyone sees the live board: each room shows **In use / Booked later / Available**, a 10 AM – 6 PM timeline, and the day's bookings. It updates instantly for everyone through Supabase Realtime.
