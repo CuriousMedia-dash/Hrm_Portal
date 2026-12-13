@@ -881,3 +881,40 @@ tbody tr:hover .row-actions .btn { opacity: 1; }
 }
 .tile-go { margin-left: auto; color: var(--ink-3); opacity: 0; transition: opacity .12s var(--ease); }
 .tile-clickable:hover .tile-go { opacity: 1; color: var(--brand); }
+
+/* ===================================================================
+   Meeting rooms
+=================================================================== */
+.room-icon {
+  width: 36px; height: 36px; border-radius: var(--r); flex: none;
+  display: grid; place-items: center; border: 1px solid;
+}
+.room-icon.is-available { background: var(--good-soft); color: var(--good); border-color: var(--good-line); }
+.room-icon.is-booked    { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+.room-icon.is-in_use    { background: var(--bad-soft);  color: var(--bad);  border-color: var(--bad-line); }
+.room-now { margin: 0 0 14px; font-size: .88rem; color: var(--ink-2); min-height: 1.3em; }
+.room-now strong { color: var(--ink); font-weight: 620; }
+.room-track {
+  position: relative; height: 30px; border-radius: var(--r-sm);
+  background: var(--surface-3); border: 1px solid var(--line); overflow: hidden;
+}
+.room-block {
+  position: absolute; top: 3px; bottom: 3px; border-radius: 5px;
+  background: var(--brand); opacity: .85; border-left: 2px solid var(--surface);
+}
+.room-block.is-live { background: var(--bad); opacity: 1; }
+.room-block.is-over { opacity: .3; }
+.room-now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: .55; }
+.room-hours { display: flex; justify-content: space-between; margin-top: 6px; font-size: .68rem; color: var(--ink-3); font-weight: 560; }
+.room-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.room-pick button {
+  appearance: none; font: inherit; font-size: .88rem; font-weight: 570; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 12px; border-radius: var(--r); border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink-2);
+}
+.room-pick button:hover { border-color: var(--brand-line); color: var(--ink); }
+.room-pick button.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.room-taken { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; font-size: .8rem; }
+.room-taken-clash { background: var(--bad-soft); color: var(--bad); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px var(--good-soft); }

@@ -10,6 +10,7 @@ import Attendance from './pages/Attendance.jsx'
 import Leave from './pages/Leave.jsx'
 import Reimbursements from './pages/Reimbursements.jsx'
 import Holidays from './pages/Holidays.jsx'
+import MeetingRooms from './pages/MeetingRooms.jsx'
 import Activity from './pages/Activity.jsx'
 import Profile from './pages/Profile.jsx'
 import Policies from './pages/Policies.jsx'
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/leave" element={<Leave />} />
           <Route path="/reimbursements" element={<Reimbursements />} />
+          <Route path="/meeting-rooms" element={<MeetingRooms />} />
           <Route path="/holidays" element={<Holidays />} />
           <Route path="/policies" element={<Policies />} />
           <Route path="/profile" element={<Profile />} />

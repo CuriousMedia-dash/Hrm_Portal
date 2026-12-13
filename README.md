@@ -326,6 +326,18 @@ numbers, edit `grant_leave_balances()` in `supabase/schema.sql` and re-run it.
 When an intern's employment type is changed to full time, a trigger re-grants
 their balances on the new basis automatically.
 
+## Meeting rooms
+
+Sidebar → Company → **Meeting rooms**. Two rooms: **Meeting Room 1** and the **Conference Room**.
+
+- Run `supabase/add_meeting_rooms.sql` once in the SQL Editor (already folded into `schema.sql`).
+- Everyone sees the live board: each room shows **In use / Booked later / Available**, a 10 AM – 6 PM timeline, and the day's bookings. It updates instantly for everyone through Supabase Realtime.
+- **Managers (team leads) and HR book.** A booking captures room, date, start, end, team, meeting purpose, booked by and the booking timestamp — the booker's name is filled in automatically.
+- Bookings must sit inside 10:00–18:00, can't be in the past, and never overlap in a room (the database refuses it, so two people grabbing the same slot can't both win). Back-to-back is fine.
+- A booker can edit or cancel their own bookings; HR can edit or cancel anyone's.
+- To let every employee book, change `can_book_rooms()` in the SQL to `select auth.uid() is not null;` and set `canBook` to `true` in `src/pages/MeetingRooms.jsx`.
+- Rooms and hours live in `src/lib/rooms.js` and in the SQL check constraints — change both together.
+
 ## Holiday calendar
 
 **Holidays** in the sidebar, visible to everyone, editable by HR only. Entries
